@@ -22,3 +22,7 @@ def read(name):
 
 def features(df):
     return df.drop(columns=["id", "Price"], errors="ignore").copy()
+
+
+def split(df):
+    return train_test_split(df, test_size=.2, random_state=SEED)
