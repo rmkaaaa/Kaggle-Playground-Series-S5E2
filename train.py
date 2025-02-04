@@ -18,3 +18,7 @@ def read(name):
     if not df.id.is_unique:
         raise ValueError("Duplicate IDs")
     return df
+
+
+def features(df):
+    return df.drop(columns=["id", "Price"], errors="ignore").copy()
