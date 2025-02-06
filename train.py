@@ -30,3 +30,9 @@ def split(df):
 
 def rmse(y, pred):
     return np.sqrt(np.mean(np.square(np.asarray(y) - pred)))
+
+
+def ridge(train, future):
+    cols = features(train).columns.drop(WEIGHT)
+    model = make_pipeline(OneHotEncoder(handle_unknown="ignore"), Ridge(alpha=10))
+    return model.fit(train[cols], train.Price).predict(future[cols])
