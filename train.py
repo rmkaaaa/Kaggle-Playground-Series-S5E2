@@ -26,3 +26,7 @@ def features(df):
 
 def split(df):
     return train_test_split(df, test_size=.2, random_state=SEED)
+
+
+def rmse(y, pred):
+    return np.sqrt(np.mean(np.square(np.asarray(y) - pred)))
