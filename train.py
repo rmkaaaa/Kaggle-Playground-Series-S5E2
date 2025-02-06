@@ -36,3 +36,8 @@ def ridge(train, future):
     cols = features(train).columns.drop(WEIGHT)
     model = make_pipeline(OneHotEncoder(handle_unknown="ignore"), Ridge(alpha=10))
     return model.fit(train[cols], train.Price).predict(future[cols])
+
+
+def batches():
+    return pd.read_csv(DATA / "training_extra.csv", usecols=[WEIGHT, "Price"],
+                       chunksize=200_000)
