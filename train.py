@@ -41,3 +41,8 @@ def ridge(train, future):
 def batches():
     return pd.read_csv(DATA / "training_extra.csv", usecols=[WEIGHT, "Price"],
                        chunksize=200_000)
+
+
+def aggregate(chunks):
+    parts = [chunk.groupby(WEIGHT).Price.agg(["sum", "count"]) for chunk in chunks]
+    return pd.concat(parts).groupby(level=0).sum()
