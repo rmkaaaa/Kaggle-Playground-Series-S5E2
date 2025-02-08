@@ -46,3 +46,7 @@ def batches():
 def aggregate(chunks):
     parts = [chunk.groupby(WEIGHT).Price.agg(["sum", "count"]) for chunk in chunks]
     return pd.concat(parts).groupby(level=0).sum()
+
+
+def smooth(stats, mean, strength):
+    return (stats["sum"] + strength * mean) / (stats["count"] + strength)
