@@ -50,3 +50,13 @@ def aggregate(chunks):
 
 def smooth(stats, mean, strength):
     return (stats["sum"] + strength * mean) / (stats["count"] + strength)
+
+
+def auxiliary(x, stats, mean):
+    weight = x[WEIGHT]
+    result = x.copy()
+    result["support"] = weight.map(stats["count"]).fillna(0)
+    for strength in (1, 10):
+        table = smooth(stats, mean, strength)
+        result[f"mean_{strength}"] = weight.map(table).fillna(mean)
+    return result
