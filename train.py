@@ -60,3 +60,14 @@ def auxiliary(x, stats, mean):
         table = smooth(stats, mean, strength)
         result[f"mean_{strength}"] = weight.map(table).fillna(mean)
     return result
+
+
+def encode(x, z):
+    x, z = x.copy(), z.copy()
+    categories = list(x.select_dtypes("object"))
+    for col in categories:
+        levels = x[col].dropna().unique()
+        for frame in (x, z):
+            codes = pd.Categorical(frame[col], categories=levels).codes
+            frame[col] = np.where(codes < 0, np.nan, codes)
+    return x, z, categories
