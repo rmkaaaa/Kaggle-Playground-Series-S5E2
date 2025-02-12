@@ -79,3 +79,9 @@ def boosted(x, y, z):
                                           max_leaf_nodes=12, l2_regularization=10,
                                           random_state=SEED, early_stopping=False)
     return model.fit(x, y).predict(z)
+
+
+def candidates(train, future, stats):
+    mean = train.Price.mean()
+    yield "constant", np.full(len(future), mean)
+    yield "ridge", ridge(train, future)
