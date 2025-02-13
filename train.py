@@ -85,3 +85,5 @@ def candidates(train, future, stats):
     mean = train.Price.mean()
     yield "constant", np.full(len(future), mean)
     yield "ridge", ridge(train, future)
+    x, z = features(train), features(future)
+    yield "capacity", auxiliary(z, stats, mean).mean_10.to_numpy()
