@@ -87,3 +87,5 @@ def candidates(train, future, stats):
     yield "ridge", ridge(train, future)
     x, z = features(train), features(future)
     yield "capacity", auxiliary(z, stats, mean).mean_10.to_numpy()
+    raw = boosted(x, train.Price, z)
+    yield "raw", raw
