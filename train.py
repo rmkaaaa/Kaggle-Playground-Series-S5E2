@@ -91,3 +91,4 @@ def candidates(train, future, stats):
     yield "raw", raw
     enriched = boosted(auxiliary(x, stats, mean), train.Price, auxiliary(z, stats, mean))
     yield "enriched", enriched
+    yield "blend", (raw + enriched) / 2
