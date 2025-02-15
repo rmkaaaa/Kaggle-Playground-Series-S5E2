@@ -89,3 +89,5 @@ def candidates(train, future, stats):
     yield "capacity", auxiliary(z, stats, mean).mean_10.to_numpy()
     raw = boosted(x, train.Price, z)
     yield "raw", raw
+    enriched = boosted(auxiliary(x, stats, mean), train.Price, auxiliary(z, stats, mean))
+    yield "enriched", enriched
