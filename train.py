@@ -92,3 +92,12 @@ def candidates(train, future, stats):
     enriched = boosted(auxiliary(x, stats, mean), train.Price, auxiliary(z, stats, mean))
     yield "enriched", enriched
     yield "blend", (raw + enriched) / 2
+
+
+def evaluate(train, valid, stats):
+    seen = valid[WEIGHT].isin(stats.index).to_numpy()
+    rows = {}
+    for name, p in candidates(train, features(valid), stats):
+        rows[name] = [rmse(valid.Price, p), rmse(valid.Price[seen], p[seen]),
+                      rmse(valid.Price[~seen], p[~seen])]
+    return pd.DataFrame.from_dict(rows, orient="index", columns=["rmse", "seen", "unseen"])
