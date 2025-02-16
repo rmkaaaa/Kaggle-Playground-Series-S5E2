@@ -101,3 +101,11 @@ def evaluate(train, valid, stats):
         rows[name] = [rmse(valid.Price, p), rmse(valid.Price[seen], p[seen]),
                       rmse(valid.Price[~seen], p[~seen])]
     return pd.DataFrame.from_dict(rows, orient="index", columns=["rmse", "seen", "unseen"])
+
+
+def submit(test, pred):
+    sample = read("sample_submission")
+    if not sample.id.equals(test.id) or not np.isfinite(pred).all():
+        raise ValueError("Invalid prediction order or value")
+    sample["Price"] = pred
+    sample.to_csv("submission.csv", index=False)
