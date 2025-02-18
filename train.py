@@ -109,3 +109,8 @@ def submit(test, pred):
         raise ValueError("Invalid prediction order or value")
     sample["Price"] = pred
     sample.to_csv("submission.csv", index=False)
+
+
+def coverage(valid, test, stats):
+    return pd.DataFrame({name: frame[WEIGHT].isin(stats.index).value_counts()
+                         for name, frame in [("validation", valid), ("test", test)]})
