@@ -114,3 +114,19 @@ def submit(test, pred):
 def coverage(valid, test, stats):
     return pd.DataFrame({name: frame[WEIGHT].isin(stats.index).value_counts()
                          for name, frame in [("validation", valid), ("test", test)]})
+
+
+def main():
+    df, test = read("train"), read("test")
+    train, valid = split(df)
+    stats = aggregate(batches())
+    scores = evaluate(train, valid, stats)
+    scores.to_csv("scores.csv", float_format="%.6f")
+    coverage(valid, test, stats).to_csv("coverage.csv")
+    best = scores.rmse.idxmin()
+    print(scores, best, flush=True)
+    submit(test, next(p for key, p in candidates(df, test, stats) if key == best))
+
+
+if __name__ == "__main__":
+    main()
