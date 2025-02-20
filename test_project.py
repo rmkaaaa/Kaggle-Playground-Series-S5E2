@@ -12,3 +12,7 @@ class PriceTests(unittest.TestCase):
     def test_features(self):
         df = pd.DataFrame(columns=["id", "Price", "Size"])
         self.assertEqual(list(t.features(df)), ["Size"])
+
+    def test_split(self):
+        a, b = t.split(pd.DataFrame({"id": range(100)}))
+        self.assertFalse(set(a.id) & set(b.id))
