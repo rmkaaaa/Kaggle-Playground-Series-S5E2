@@ -16,3 +16,8 @@ class PriceTests(unittest.TestCase):
     def test_split(self):
         a, b = t.split(pd.DataFrame({"id": range(100)}))
         self.assertFalse(set(a.id) & set(b.id))
+
+    def test_chunks(self):
+        batch = pd.DataFrame({t.WEIGHT: [1, 2], "Price": [20, 10]})
+        result = t.aggregate([batch, batch])
+        self.assertEqual(result.loc[1, "sum"], 40)
