@@ -25,3 +25,8 @@ class PriceTests(unittest.TestCase):
     def test_smoothing(self):
         stats = pd.DataFrame({"sum": [100], "count": [1]})
         self.assertEqual(t.smooth(stats, 60, 1)[0], 80)
+
+    def test_unknown(self):
+        x = pd.DataFrame({t.WEIGHT: [None, 2]})
+        stats = pd.DataFrame({"sum": [100], "count": [1]})
+        self.assertTrue(t.auxiliary(x, stats, 60).mean_10.eq(60).all())
