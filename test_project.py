@@ -21,3 +21,7 @@ class PriceTests(unittest.TestCase):
         batch = pd.DataFrame({t.WEIGHT: [1, 2], "Price": [20, 10]})
         result = t.aggregate([batch, batch])
         self.assertEqual(result.loc[1, "sum"], 40)
+
+    def test_smoothing(self):
+        stats = pd.DataFrame({"sum": [100], "count": [1]})
+        self.assertEqual(t.smooth(stats, 60, 1)[0], 80)
