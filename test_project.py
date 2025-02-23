@@ -30,3 +30,8 @@ class PriceTests(unittest.TestCase):
         x = pd.DataFrame({t.WEIGHT: [None, 2]})
         stats = pd.DataFrame({"sum": [100], "count": [1]})
         self.assertTrue(t.auxiliary(x, stats, 60).mean_10.eq(60).all())
+
+    def test_brand(self):
+        x = pd.DataFrame({"Brand": ["a"]})
+        _, z, _ = t.encode(x, x.assign(Brand="b"))
+        self.assertTrue(z.Brand.isna().all())
