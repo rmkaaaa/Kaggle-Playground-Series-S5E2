@@ -35,3 +35,8 @@ class PriceTests(unittest.TestCase):
         x = pd.DataFrame({"Brand": ["a"]})
         _, z, _ = t.encode(x, x.assign(Brand="b"))
         self.assertTrue(z.Brand.isna().all())
+
+    def test_output(self):
+        df = pd.read_csv("submission.csv")
+        self.assertTrue(df.id.equals(t.read("test").id))
+        self.assertTrue(np.isfinite(df.Price).all())
