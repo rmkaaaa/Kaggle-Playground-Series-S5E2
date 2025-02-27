@@ -2,4 +2,10 @@
 
 [Playground Series S5E2](https://www.kaggle.com/competitions/playground-series-s5e2) · Does a repeated weight capacity help estimate the price of a backpack?
 
+## Split and features
+
+A fixed 80/20 split of the 300,000 original examples leaves 60,000 for validation. The 3,694,318 extra rows supply price sums and counts by exact weight capacity. Reading two columns in batches keeps memory use down. Neither original validation prices nor test prices enter these aggregates.
+
+The prior is the fitting sample's mean price. Missing and new capacities get that prior and zero support. The tree model sees two smoothed means, support and the original attributes. ID is excluded. Categorical levels are learned on the fitting rows.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
